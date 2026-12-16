@@ -5,104 +5,142 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>ChilikovWeb Hub</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f6f8ff">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CW Hub">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-  --bg:#0b1220;--bg2:#111827;--bg3:#1e293b;--blue:#2563eb;--blue-lt:#3b82f6;--blue-pale:#60a5fa;
-  --white:#f8fafc;--slate:#e2e8f0;--muted:#94a3b8;--subtle:#64748b;
-  --green:#16a34a;--amber:#d97706;--red:#dc2626;--purple:#7c3aed;
-  --border:rgba(37,99,235,.22);--border2:rgba(148,163,184,.12);--r:10px;
+  /* светла тема в стила на формата за демо; имената на променливите са старите, за да работят и стиловете в кода */
+  --bg:#f6f8ff;--bg2:#ffffff;--bg3:#f7f9ff;--blue:#2563eb;--blue-lt:#2563eb;--blue-pale:#1d4ed8;
+  --white:#0b1a3a;--slate:#1e293b;--muted:#55657e;--subtle:#8b9ab2;
+  --green:#10b981;--amber:#d97706;--red:#e11d48;--purple:#7c3aed;
+  --border:rgba(37,64,140,.17);--border2:rgba(37,64,140,.10);--r:12px;
+  --joy:linear-gradient(100deg,#2563eb 0%,#7c3aed 55%,#ec4899 100%);
+  --card:#ffffff;--topbg:rgba(255,255,255,.88);--hover:#f9faff;--page:radial-gradient(1200px 600px at 85% -10%,#e4ecff 0%,transparent 60%),radial-gradient(900px 500px at -10% 30%,#f3e8ff 0%,transparent 60%),radial-gradient(800px 500px at 60% 110%,#ffedd5 0%,transparent 60%),#f6f8ff;
+  --serif:'Playfair Display',Georgia,serif;--sans:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
-body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--slate);min-height:100vh;padding-bottom:env(safe-area-inset-bottom);}
-a{color:var(--blue-lt);text-decoration:none;}
-.top{position:sticky;top:0;z-index:50;background:rgba(11,18,32,.97);border-bottom:1px solid var(--border);padding:calc(8px + env(safe-area-inset-top)) 14px 0;}
+body{font-family:var(--sans);font-weight:400;color:var(--slate);min-height:100vh;padding-bottom:env(safe-area-inset-bottom);
+  background:var(--page);background-attachment:fixed;}
+a{color:var(--blue);text-decoration:none;}
+.top{position:sticky;top:0;z-index:50;background:var(--topbg);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border2);padding:calc(8px + env(safe-area-inset-top)) 14px 0;}
+.top::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--joy);opacity:.7;}
 .top-row{display:flex;align-items:center;gap:10px;}
-.logo{font-weight:700;color:var(--blue-lt);font-size:14px;white-space:nowrap;}
-.logo span{color:var(--white);}
-.me{display:flex;background:var(--bg3);border-radius:20px;padding:3px;margin-left:auto;}
+.logo{font-family:var(--serif);font-weight:500;color:var(--blue);font-size:18px;white-space:nowrap;}
+.logo span{font-style:italic;font-weight:400;background:var(--joy);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.me{display:flex;background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:3px;margin-left:auto;}
 .me button{background:none;border:none;color:var(--muted);font-size:13px;padding:6px 12px;border-radius:16px;cursor:pointer;font-family:inherit;}
-.me button.on{background:var(--blue);color:#fff;font-weight:600;}
-.sync{font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap;cursor:pointer;}
-.s-ok{background:rgba(22,163,74,.18);color:#4ade80;}.s-err{background:rgba(220,38,38,.15);color:#f87171;}.s-load{background:rgba(37,99,235,.2);color:var(--blue-pale);}
+.me button.on{background:var(--joy);color:#fff;font-weight:500;box-shadow:0 4px 12px rgba(124,58,237,.25);}
+.sync{font-size:11px;padding:3px 9px;border-radius:10px;white-space:nowrap;cursor:pointer;}
+.s-ok{background:rgba(16,185,129,.12);color:#047857;}.s-err{background:rgba(225,29,72,.1);color:#be123c;}.s-load{background:rgba(37,99,235,.1);color:#1d4ed8;}
 .tabs{display:flex;gap:4px;overflow-x:auto;padding:8px 0;}
-.tab{background:none;border:none;color:var(--muted);font-size:13px;padding:7px 12px;border-radius:8px;cursor:pointer;white-space:nowrap;font-family:inherit;}
-.tab.on{background:var(--blue);color:#fff;font-weight:500;}
+.tab{background:none;border:none;color:var(--muted);font-size:13px;padding:7px 13px;border-radius:20px;cursor:pointer;white-space:nowrap;font-family:inherit;}
+.tab.on{background:var(--joy);color:#fff;font-weight:500;box-shadow:0 6px 16px rgba(124,58,237,.22);}
 .page{display:none;padding:14px;max-width:900px;margin:0 auto;}
 .page.on{display:block;}
-h2{font-size:15px;color:var(--white);margin:18px 0 10px;display:flex;align-items:center;gap:8px;}
-h2 .cnt{font-size:12px;color:var(--muted);font-weight:400;}
+h2{font-family:var(--serif);font-weight:500;font-size:19px;color:var(--white);margin:22px 0 10px;display:flex;align-items:center;gap:8px;}
+h2 .cnt{font-family:var(--sans);font-size:12px;color:var(--muted);font-weight:400;}
 .sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-.sum div{background:var(--bg2);border:1px solid var(--border2);border-radius:var(--r);padding:10px;text-align:center;}
-.sum b{display:block;font-size:22px;color:var(--white);}
-.sum span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;}
-.card{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:14px;margin-bottom:10px;}
-.card.hot{border-color:rgba(74,222,128,.45);}
+.sum div{background:var(--card);border:1px solid var(--border2);border-radius:14px;padding:12px 10px;text-align:center;box-shadow:0 8px 24px rgba(37,64,140,.07);}
+.sum b{display:block;font-family:var(--serif);font-weight:500;font-size:26px;color:var(--white);}
+.sum span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;}
+.card{background:var(--card);border:1px solid var(--border2);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 14px 34px rgba(37,64,140,.08);}
+.card.hot{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(100deg,#10b981,#2563eb) border-box;border:2px solid transparent;}
 .c-head{display:flex;justify-content:space-between;gap:8px;align-items:flex-start;}
-.c-name{font-size:15px;font-weight:600;color:var(--white);}
+.c-name{font-size:16px;font-weight:500;color:var(--white);}
+.c-name a{color:var(--white);}
 .c-sub{font-size:12px;color:var(--muted);margin-top:2px;}
-.seg{font-size:11px;padding:3px 8px;border-radius:6px;white-space:nowrap;background:rgba(37,99,235,.18);color:var(--blue-pale);}
-.seg.s-Къщи{background:rgba(22,163,74,.18);color:#86efac;}
-.seg.s-Заведения{background:rgba(217,119,6,.2);color:#fcd34d;}
-.seg.s-Майстори{background:rgba(148,163,184,.18);color:#cbd5e1;}
-.seg.s-Партньор{background:rgba(124,58,237,.22);color:#c4b5fd;}
-.seg.s-Имейл{background:rgba(236,72,153,.18);color:#f9a8d4;}
+.seg{font-size:11px;padding:3px 9px;border-radius:20px;white-space:nowrap;background:rgba(37,99,235,.1);color:#1d4ed8;font-weight:500;}
+.seg.s-Къщи{background:rgba(16,185,129,.12);color:#047857;}
+.seg.s-Заведения{background:rgba(217,119,6,.12);color:#b45309;}
+.seg.s-Майстори{background:rgba(100,116,139,.12);color:#475569;}
+.seg.s-Психолози{background:rgba(14,165,233,.12);color:#0369a1;}
+.seg.s-Студиа{background:rgba(236,72,153,.12);color:#be185d;}
+.seg.s-Партньор{background:rgba(124,58,237,.12);color:#6d28d9;}
+.seg.s-Имейл{background:rgba(236,72,153,.1);color:#be185d;}
 .time{font-size:12px;margin-top:8px;color:var(--muted);}
-.time.now{color:#4ade80;font-weight:600;}
-.hook{background:var(--bg3);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:8px 10px;font-size:13px;line-height:1.5;margin-top:8px;color:var(--slate);}
+.time.now{color:#047857;font-weight:500;}
+.hook{background:linear-gradient(120deg,rgba(37,99,235,.06),rgba(236,72,153,.06));border:1px solid #dbe4ff;border-radius:12px;padding:9px 11px;font-size:13px;line-height:1.5;margin-top:8px;color:var(--slate);}
 .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
-.b{border:1px solid var(--border);background:var(--bg3);color:var(--slate);border-radius:8px;padding:9px 12px;font-size:13px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;}
+.b{border:1px solid var(--border);background:var(--card);color:var(--slate);border-radius:20px;padding:9px 13px;font-size:13px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:5px;transition:transform .15s,box-shadow .2s,border-color .2s;}
+.b:hover{border-color:#b4c6fb;box-shadow:0 6px 16px rgba(37,64,140,.1);}
 .b:active{transform:scale(.97);}
-.b.call{background:var(--green);border-color:var(--green);color:#fff;font-weight:600;}
-.b.pri{background:var(--blue);border-color:var(--blue);color:#fff;}
+.b.call{background:var(--green);border-color:var(--green);color:#fff;font-weight:500;box-shadow:0 6px 16px rgba(16,185,129,.3);}
+.b.pri{background:var(--joy);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(124,58,237,.25);}
 .b.vb{background:#7360f2;border-color:#7360f2;color:#fff;}
-.b.sm{padding:6px 10px;font-size:12px;}
-.b.r-no{color:#f87171;}
-.res{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border2);}
-.res-lbl{grid-column:1/-1;font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:.05em;}
-.res .b{justify-content:center;padding:10px 6px;font-size:12px;}
-.script{display:none;background:var(--bg3);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.6;}
+.b.sm{padding:6px 11px;font-size:12px;}
+.b.r-no{color:var(--red);}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);}
+.res-lbl{grid-column:1/-1;font-size:11px;color:var(--subtle);text-transform:uppercase;letter-spacing:.08em;}
+.res .b{justify-content:center;padding:10px 6px;font-size:12px;border-radius:12px;}
+.script{display:none;background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:10px 12px;margin-top:10px;font-size:13px;line-height:1.6;}
 .script.on{display:block;}
 .script ol{padding-left:18px;}
 .script li{margin-bottom:6px;}
 .script .obj{margin-top:8px;font-size:12px;color:var(--muted);}
-.script .obj b{color:var(--white);}
+.script .obj b{color:var(--white);font-weight:500;}
 .meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;}
-.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:rgba(148,163,184,.14);color:var(--muted);}
-.tag.warn{background:rgba(220,38,38,.15);color:#fca5a5;}
-.empty{text-align:center;color:var(--subtle);font-size:13px;padding:22px;background:var(--bg2);border-radius:12px;border:1px dashed var(--border2);}
-.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;display:none;}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--bg2);border-top:1px solid var(--border);border-radius:16px 16px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto;transform:translateY(110%);transition:transform .2s;max-height:88vh;overflow-y:auto;}
+.tag{font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(100,116,139,.1);color:var(--muted);}
+.tag.warn{background:rgba(225,29,72,.1);color:#be123c;}
+.tag.st-A{background:rgba(16,185,129,.12);color:#047857;}.tag.st-B{background:rgba(217,119,6,.14);color:#b45309;}.tag.st-C{background:rgba(37,99,235,.1);color:#1d4ed8;}
+.empty{text-align:center;color:var(--subtle);font-size:13px;padding:22px;background:rgba(255,255,255,.7);border-radius:16px;border:1px dashed var(--border);}
+.sheet-bg{position:fixed;inset:0;background:rgba(11,26,58,.35);z-index:90;display:none;}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:91;background:var(--card);border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-width:700px;margin:0 auto;transform:translateY(110%);transition:transform .25s cubic-bezier(.22,.61,.36,1);max-height:88vh;overflow-y:auto;box-shadow:0 -20px 60px rgba(37,64,140,.2);}
+.sheet::before{content:'';display:block;height:4px;border-radius:4px;background:var(--joy);margin:-6px -6px 14px;}
 .sheet.on{transform:none;}
-.sheet h3{font-size:15px;color:var(--white);margin-bottom:4px;}
+.sheet h3{font-family:var(--serif);font-weight:500;font-size:18px;color:var(--white);margin-bottom:4px;}
 .sheet p{font-size:12px;color:var(--muted);margin-bottom:10px;}
-textarea,input,select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 10px;font-size:14px;color:var(--white);font-family:inherit;outline:none;}
+.sheet .card{box-shadow:none;}
+textarea,input,select{width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--white);font-family:inherit;outline:none;transition:border-color .2s,box-shadow .2s,background .2s;}
+textarea:focus,input:focus,select:focus{background:var(--card);border-color:#a5b4fc;box-shadow:0 0 0 4px rgba(139,92,246,.12);}
 textarea{min-height:170px;line-height:1.5;resize:vertical;}
-label{font-size:11px;color:var(--muted);display:block;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em;}
+label{font-size:11px;color:var(--muted);display:block;margin:10px 0 5px;text-transform:uppercase;letter-spacing:.1em;font-weight:500;}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;}
-.f{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:5px 11px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;}
-.f.on{background:var(--blue);border-color:var(--blue);color:#fff;}
+.f{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted);cursor:pointer;font-family:inherit;}
+.f.on{background:var(--joy);border-color:transparent;color:#fff;}
 table{width:100%;border-collapse:collapse;font-size:13px;}
-th{text-align:left;padding:8px;font-size:11px;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border);}
+th{text-align:left;padding:9px 8px;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-weight:500;border-bottom:1px solid var(--border);}
 td{padding:9px 8px;border-bottom:1px solid var(--border2);vertical-align:top;}
-.tw{overflow-x:auto;background:var(--bg2);border-radius:12px;border:1px solid var(--border2);}
-.st{font-size:11px;padding:2px 7px;border-radius:6px;white-space:nowrap;}
-.st-found{background:rgba(148,163,184,.15);color:var(--muted);}.st-sent,.st-later{background:rgba(37,99,235,.18);color:var(--blue-pale);}
-.st-replied{background:rgba(217,119,6,.2);color:#fcd34d;}.st-interested{background:rgba(22,163,74,.2);color:#86efac;}
-.st-client{background:rgba(124,58,237,.25);color:#c4b5fd;}.st-no{background:rgba(220,38,38,.15);color:#fca5a5;}
+tbody tr:hover td{background:var(--hover);}
+.tw{overflow-x:auto;background:var(--card);border-radius:16px;border:1px solid var(--border2);box-shadow:0 10px 30px rgba(37,64,140,.07);}
+.st{font-size:11px;padding:2px 8px;border-radius:20px;white-space:nowrap;}
+.st-found{background:rgba(100,116,139,.1);color:var(--muted);}.st-sent,.st-later{background:rgba(37,99,235,.1);color:#1d4ed8;}
+.st-replied{background:rgba(217,119,6,.12);color:#b45309;}.st-interested{background:rgba(16,185,129,.12);color:#047857;}
+.st-client{background:rgba(124,58,237,.12);color:#6d28d9;}.st-no{background:rgba(225,29,72,.1);color:#be123c;}
 .small{font-size:12px;color:var(--muted);}
-.tpl{background:var(--bg3);border-radius:8px;padding:10px;font-size:13px;line-height:1.55;white-space:pre-wrap;margin:6px 0 12px;}
-details{background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px 14px;margin-bottom:10px;}
-summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;}
+.tpl{background:var(--bg3);border:1px solid var(--border2);border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.55;white-space:pre-wrap;margin:6px 0 12px;}
+details{background:var(--card);border:1px solid var(--border2);border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 8px 24px rgba(37,64,140,.06);}
+summary{cursor:pointer;font-weight:500;color:var(--white);font-size:14px;}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--white);color:#fff;padding:10px 18px;border-radius:20px;font-size:13px;z-index:100;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 10px 30px rgba(11,26,58,.25);}
 .toast.on{opacity:1;}
 @media(max-width:560px){.sum{grid-template-columns:repeat(2,1fr);}.grid2{grid-template-columns:1fr;}.hide-m{display:none;}}
+
+/* ── тъмна тема ── */
+html[data-theme=dark]{--bg:#0b1220;--bg2:#111a2e;--bg3:#16213a;--card:#111a2e;--hover:#16213a;--topbg:rgba(11,18,32,.9);
+  --white:#f8fafc;--slate:#e2e8f0;--muted:#94a3b8;--subtle:#64748b;--blue-pale:#93c5fd;--blue-lt:#60a5fa;
+  --border:rgba(96,165,250,.22);--border2:rgba(148,163,184,.13);
+  --page:radial-gradient(1000px 500px at 85% -10%,rgba(37,99,235,.18) 0%,transparent 60%),radial-gradient(800px 500px at -10% 30%,rgba(124,58,237,.14) 0%,transparent 60%),#0b1220;}
+html[data-theme=dark] a{color:#60a5fa;}
+html[data-theme=dark] .card,html[data-theme=dark] .sum div,html[data-theme=dark] .tw,html[data-theme=dark] details{box-shadow:none;}
+html[data-theme=dark] .hook{background:rgba(37,99,235,.1);border-color:rgba(96,165,250,.25);}
+html[data-theme=dark] .seg,html[data-theme=dark] .tag,html[data-theme=dark] .st,html[data-theme=dark] .sync{filter:brightness(1.7) saturate(1.1);}
+html[data-theme=dark] .sheet-bg{background:rgba(0,0,0,.6);}
+html[data-theme=dark] .toast{background:#f8fafc;color:#0b1220;}
+.theme-btn{background:var(--bg3);border:1px solid var(--border2);border-radius:20px;padding:5px 9px;font-size:14px;cursor:pointer;line-height:1;}
+/* ── демота ── */
+.card.due{border-color:transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(100deg,#f59e0b,#ec4899) border-box;border:2px solid transparent;}
+.stage{font-size:11px;padding:3px 9px;border-radius:20px;white-space:nowrap;font-weight:500;background:rgba(124,58,237,.12);color:#6d28d9;}
+.due-txt{color:#b45309;font-weight:500;}
+.port{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+.port div{background:var(--card);border:1px solid var(--border2);border-radius:12px;padding:10px 12px;font-size:13px;}
+.port b{display:block;color:var(--white);font-weight:500;}
 </style>
 </head>
 <body>
@@ -111,10 +149,12 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
   <div class="top-row">
     <div class="logo">CW <span>Hub</span></div>
     <span class="sync s-load" id="sync" onclick="pullFromSheets(false)">⟳</span>
+    <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Светла / тъмна тема">🌙</button>
     <div class="me" id="me-switch"></div>
   </div>
   <div class="tabs">
     <button class="tab on" data-p="today">📞 Днес</button>
+    <button class="tab" data-p="demos">🎨 Демота</button>
     <button class="tab" data-p="all">📋 Всички</button>
     <button class="tab" data-p="scripts">💬 Скриптове</button>
     <button class="tab" data-p="stats">📊 Статистика</button>
@@ -126,7 +166,7 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
   <div class="sum">
     <div><b id="s-calls">0</b><span>Обаждания днес</span></div>
     <div><b id="s-fu">0</b><span>Follow-up</span></div>
-    <div><b id="s-int">0</b><span>Чакат демо</span></div>
+    <div><b id="s-int">0</b><span>Демо / follow-up</span></div>
     <div><b id="s-mail">0</b><span>Имейли</span></div>
   </div>
   <h2>🔥 За обаждане <span class="cnt" id="c-call"></span></h2>
@@ -135,8 +175,39 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
   <div id="list-fu"></div>
   <h2>🎨 Заинтересовани – прати демо до 24 ч. <span class="cnt" id="c-int"></span></h2>
   <div id="list-int"></div>
+  <h2>🎨 Демота – follow-up днес <span class="cnt" id="c-dfu"></span></h2>
+  <div id="list-dfu"></div>
   <h2 id="h-mail">✉️ Имейл одити <span class="cnt" id="c-mail"></span></h2>
   <div id="list-mail"></div>
+</div>
+
+<!-- ДЕМОТА -->
+<div class="page" id="p-demos">
+  <div class="sum">
+    <div><b id="d-active">0</b><span>Активни демота</span></div>
+    <div><b id="d-due">0</b><span>Follow-up днес</span></div>
+    <div><b id="d-offers">0</b><span>Пратени оферти</span></div>
+    <div><b id="d-sum">0 €</b><span>Сума в оферти</span></div>
+  </div>
+  <div class="filters" id="f-stage" style="margin-top:14px;"></div>
+  <details>
+    <summary>+ Добави демо</summary>
+    <div class="grid2">
+      <div><label>Клиент *</label><input id="d-name"></div>
+      <div><label>Ниша · град</label><input id="d-niche" placeholder="напр. Психолог · Бургас"></div>
+      <div><label>Етап</label><select id="d-stage"></select></div>
+      <div><label>Демо линк</label><input id="d-link" placeholder="milenacareva или пълен линк"></div>
+      <div><label>Оферта €</label><input id="d-offer" inputmode="numeric"></div>
+      <div><label>Следващ контакт</label><input id="d-next" type="date"></div>
+      <div><label>Телефон</label><input id="d-phone" inputmode="tel"></div>
+      <div><label>Профил (FB/IG линк)</label><input id="d-prof"></div>
+    </div>
+    <label>Бележка</label><input id="d-note">
+    <div class="row"><button class="b pri" onclick="addDemo()">+ Добави</button></div>
+  </details>
+  <div id="list-demos"></div>
+  <h2>📁 Портфолио демота <span class="cnt">за пращане като пример</span></h2>
+  <div class="port" id="portfolio"></div>
 </div>
 
 <!-- ВСИЧКИ -->
@@ -149,7 +220,9 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
       <div><label>Сегмент</label><select id="a-seg"></select></div>
       <div><label>Отговорник</label><select id="a-owner"></select></div>
       <div><label>Град / квартал</label><input id="a-area"></div>
-      <div><label>Ниша</label><input id="a-niche" placeholder="напр. къща за гости"></div>
+      <div><label>Ниша</label><input id="a-niche" placeholder="напр. психолог, пилатес студио"></div>
+      <div><label>Сайт (ако има)</label><input id="a-site" placeholder="moiatbiznes.bg" inputmode="url"></div>
+      <div><label>Скорост на телефон 0–100 (ако знаеш)</label><input id="a-psi" inputmode="numeric"></div>
     </div>
     <label>Бележка / кука</label><input id="a-hook">
     <div class="row"><button class="b pri" onclick="addManual()">+ Добави</button></div>
@@ -157,6 +230,7 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
   <input id="search" placeholder="Търси по име, град, телефон..." oninput="renderAll()" style="margin-bottom:10px;">
   <div class="filters" id="f-status"></div>
   <div class="filters" id="f-seg"></div>
+  <div class="filters" id="f-site"></div>
   <div class="small" id="all-count" style="margin-bottom:8px;"></div>
   <div class="tw"><table>
     <thead><tr><th>Бизнес</th><th>Сегмент</th><th class="hide-m">Отг.</th><th>Статус</th><th class="hide-m">Последно</th><th></th></tr></thead>
@@ -175,8 +249,14 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
 <div class="page" id="p-stats">
   <h2>По седмици</h2>
   <div class="tw"><table>
-    <thead><tr><th>Седмица</th><th>Контакти</th><th>Отговорили</th><th>Интерес</th><th>Клиенти</th><th>Приход €</th></tr></thead>
+    <thead><tr><th>Седмица</th><th>Контакти</th><th>Отговорили</th><th>Интерес</th><th>Клиенти</th><th>Приход €</th><th class="hide-m">+ ръчно</th></tr></thead>
     <tbody id="t-weeks"></tbody>
+  </table></div>
+  <p class="small" style="margin-top:6px;">Приходът се смята сам от „💰 Клиент“ (сумата на поръчката). „+ ръчно“ е само за стари седмици или плащания извън хъба. Общо: <b id="t-total" style="color:var(--white)">0 €</b></p>
+  <h2>Демота по етапи</h2>
+  <div class="tw"><table>
+    <thead><tr><th>Етап</th><th>Брой</th><th>Сума в оферти</th></tr></thead>
+    <tbody id="t-stages"></tbody>
   </table></div>
   <h2>По сегменти (кое работи)</h2>
   <div class="tw"><table>
@@ -197,12 +277,15 @@ summary{cursor:pointer;font-weight:600;color:var(--white);font-size:14px;}
 <div class="toast" id="toast"></div>
 
 <script>
+(function(){let t='light';try{t=localStorage.getItem('cw_theme')||'light';}catch(e){}document.documentElement.dataset.theme=t;})();
 /* ===================== НАСТРОЙКИ ===================== */
 const GS_URL='https://script.google.com/macros/s/AKfycby_drB9JTFHuvpyBj0UO6t85DbIqf_SfN0wRuy6Owp-_DmFj2gLrLAlz339Ou4_FtLb/exec';
 const TOKEN='cw-2026';            // същият като TOKEN в Apps Script
 const PEOPLE=['Иво','Вероника'];
 // Демо линкове, които излизат в съобщенията – смени с най-доброто ти демо за всеки сегмент
 const DEMO={
+  'Психолози':'https://chilikov4506-byte.github.io/milenacareva/',
+  'Студиа и салони':'https://chilikov4506-byte.github.io/studioelegancelight/',
   'Къщи за гости':'https://chilikov4506-byte.github.io/kashtademo/',
   'Заведения':'https://chilikov4506-byte.github.io/pribaikosta/',
   'Майстори':'https://chilikov4506-byte.github.io/handymandemo/',
@@ -213,7 +296,25 @@ const LS_KEY='cw_contacts_v3',LT_KEY='cw_tracker_v3',LS_DIRTY='cw_dirty_v4',LS_M
 
 /* ===================== СЕГМЕНТИ, СКРИПТОВЕ, СЪОБЩЕНИЯ ===================== */
 const SEG={
- 'Къщи за гости':{cls:'Къщи',icon:'🏡',win:[[11,13],[15,17]],time:'11–13 ч. или 15–17 ч., пн–чт (след освобождаване на стаите)',pkg:'Про 280 € / Про+ 420 €',
+ 'Психолози':{cls:'Психолози',icon:'🧠',win:[[9,10],[13,14.5]],time:'9–10 ч. или 13–14:30 ч. (между сесиите; след 19 ч. – не). Често по-добре първо съобщение.',pkg:'Сайт ~200 € · Про 280 € със записване',
+  script:[
+   'Здравейте! Аз съм {аз} от ChilikovWeb – малка семейна фирма, правим сайтове за психолози и терапевти. Удобно ли е за минута, или да ви пиша?',
+   '{сайт_кука}',
+   'Правим сайт, който подрежда първия контакт: човекът избира за кого търси помощ, сайтът подготвя съобщението до вас и си записва час – без да ви звъни по време на сесия.',
+   'Мога да ви направя безплатно демо за {име} – виждате го до 2 дни, без ангажимент. Да ви го пратя ли във Viber на този номер?'],
+  obj:[['„Клиентите идват по препоръка“','Точно затова – препоръчаният първо ви търси в Google. Сайтът потвърждава доверието и спестява обясненията по телефона.'],
+       ['„Имам Facebook“','Facebook е за хората, които вече ви следват. Сайтът е за тези, които търсят „психолог + град“.'],
+       ['„Скъпо е“','Около 200 € еднократно, без месечна такса към нас. Сайтът е ваша собственост.']]},
+ 'Студиа и салони':{cls:'Студиа',icon:'🧘',win:[[10,12],[14,16]],time:'10–12 ч. или 14–16 ч., пн–чт (вечер и събота са пикови часове)',pkg:'Про 280 € / Про+ 420 €',
+  script:[
+   'Здравейте! Аз съм {аз} от ChilikovWeb. Говоря ли със собственика на {име}? Само минута.',
+   '{сайт_кука}',
+   'Правим сайт със собствено онлайн записване – клиентите си избират свободен час сами, вие получавате известие. Без месечни такси към платформи и без комисионни.',
+   'Мога да ви направя безплатно демо за {име} – до 2 дни, плащате само ако ви хареса. Да ви пиша ли във Viber?'],
+  obj:[['„Ползваме Studio24 / Fresha“','Не ги махаме насила – но там клиентите са на платформата, не ваши, и не излизате в Google със собствен сайт.'],
+       ['„Записваме по телефона / в Instagram“','Точно това спестява системата – часове в чат. Клиентът си записва сам и в 23 ч.'],
+       ['„Скъпо е“','280 € еднократно със записването – по-малко от няколко месеца такси към платформа.']]},
+ 'Къщи за гости':{old:true,cls:'Къщи',icon:'🏡',win:[[11,13],[15,17]],time:'11–13 ч. или 15–17 ч., пн–чт (след освобождаване на стаите)',pkg:'Про 280 € / Про+ 420 €',
   script:[
    'Здравейте! Аз съм {аз} от ChilikovWeb, правим сайтове за къщи за гости. Имате ли 1 минута?',
    'Видях {име} в Google – чудесни отзиви. Резервациите ви през Booking ли идват основно?',
@@ -222,7 +323,7 @@ const SEG={
   obj:[['„Booking ми стига“','Не махаме Booking – сайтът е за редовните гости и тези от Google. Всяка директна резервация е +15% за вас.'],
        ['„Скъпо е“','280 € еднократно с 1 година поддръжка. Това е комисионната от 2–3 нощувки.'],
        ['„Нямам време“','От вас – 10 снимки и цени. Всичко друго е мое, готово за 5 работни дни.']]},
- 'Заведения':{cls:'Заведения',icon:'🍽',win:[[15,17]],time:'15–17 ч., пн–чт (никога 12–14 и вечер)',pkg:'Про+ 420 €',
+ 'Заведения':{old:true,cls:'Заведения',icon:'🍽',win:[[15,17]],time:'15–17 ч., пн–чт (никога 12–14 и вечер)',pkg:'Про+ 420 €',
   script:[
    'Здравейте, аз съм {аз} от ChilikovWeb. Говоря ли със собственика/управителя на {име}?',
    'Видях, че имате много добри отзиви. Менюто ви онлайн ли е или клиентите питат по телефона?',
@@ -231,7 +332,7 @@ const SEG={
   obj:[['„Имаме Facebook“','Facebook не излиза в Google при „ресторант + град“. Сайтът излиза, а менюто е винаги актуално.'],
        ['„Имаме Glovo“','Glovo взема 25–30%. Сайтът носи директни поръчки и резервации без комисионна.'],
        ['„Скъпо е“','420 € с лого, визитки и 1 година поддръжка – по-малко от една седмица комисионни.']]},
- 'Майстори':{cls:'Майстори',icon:'🔧',win:[[7.5,8.5],[17.5,19]],time:'7:30–8:30 или 17:30–19 ч. (през деня са на обект)',pkg:'Старт 150 € / Про 280 €',
+ 'Майстори':{old:true,cls:'Майстори',icon:'🔧',win:[[7.5,8.5],[17.5,19]],time:'7:30–8:30 или 17:30–19 ч. (през деня са на обект)',pkg:'Старт 150 € / Про 280 €',
   script:[
    'Здравейте, аз съм {аз} от ChilikovWeb. Само 30 секунди – удобно ли е?',
    'Видях {име} в Google Maps – {отзиви} отзива, явно работите добре. Но нямате сайт, а точно сега хората търсят „{ниша}“ в Google.',
@@ -243,7 +344,7 @@ const SEG={
  'Партньор':{cls:'Партньор',icon:'🤝',win:[[10,12]],time:'10–12 ч. (счетоводители – избягвай 10–14-то число и края на месеца)',pkg:'15% комисионна',
   script:[
    'Здравейте, аз съм {аз} от ChilikovWeb – правим сайтове за малки фирми в региона.',
-   'Работите с много малки фирми всеки ден. Често ли ви питат за сайт или онлайн присъствие?',
+   'Работите с много малки фирми, а при регистрация на нова фирма хората веднага питат за сайт, лого и визитки. Случва ли се и при вас?',
    'Имаме партньорска програма: препоръчвате ни клиент, правим му безплатен примерен дизайн и ако поръча, получавате 15% от сумата (пакетите са 150–420 €). Изплаща се след като клиентът плати.',
    'Да ви пратя ли кратко описание във Viber, което можете да препращате на клиенти?'],
   obj:[['„Нямам време да продавам“','Не продавате – само давате телефона ми. Всичко друго е мое.'],
@@ -255,6 +356,8 @@ const SEG={
 // Съобщения след резултата от разговора
 const MSG={
  noanswer:{
+  'Психолози':'Здравейте! Аз съм {аз} от ChilikovWeb, търсих ви по телефона – предполагам, че сте били на сесия.\n\nПравим сайтове за психолози, в които човекът избира за кого търси помощ и си записва час, без да ви звъни. Мога да ви направя безплатно демо за {име}, без ангажимент.\n\nИнтересува ли ви?',
+  'Студиа и салони':'Здравейте! Аз съм {аз} от ChilikovWeb, търсих ви по телефона.\n\nПравим сайтове със собствено онлайн записване – клиентите си избират час сами, без такси към платформи. Мога да ви направя безплатно демо за {име}.\n\nКога е удобно да се чуем?',
   'Къщи за гости':'Здравейте! Аз съм {аз} от ChilikovWeb, търсих ви по телефона.\n\nПравим сайтове за къщи за гости с директни резервации – без 15–18% комисионна към Booking. Мога да ви направя безплатен примерен дизайн за {име} преди новогодишните резервации, без ангажимент.\n\nКога е удобно да се чуем?',
   'Заведения':'Здравейте! Аз съм {аз} от ChilikovWeb, търсих ви по телефона.\n\nПравим сайтове за заведения с дневно меню, което сменяте сами от телефона за секунди, плюс резервации за коледни партита. Мога да ви направя безплатен примерен дизайн за {име}.\n\nКога е удобно да се чуем?',
   'Майстори':'Здравейте! Аз съм {аз} от ChilikovWeb, търсих ви.\n\nВидях {име} в Google Maps – добри отзиви, но нямате сайт, а точно сега хората търсят „{ниша}“ в Google. Правим сайтове за майстори от 150 €, първо виждате безплатен примерен дизайн.\n\nИнтересува ли ви?',
@@ -262,6 +365,8 @@ const MSG={
   'Друго':'Здравейте! Аз съм {аз} от ChilikovWeb, търсих ви по телефона. Правим сайтове за малки бизнеси – първо виждате безплатен примерен дизайн. Кога е удобно да се чуем?'
  },
  interested:{
+  'Психолози':'Благодаря за разговора! 🙂\n\nЗапочвам безплатното демо за {име}. Ако имате, пратете ми тук:\n• снимка, която харесвате за сайта\n• с какво работите (възрастни, деца, двойки, онлайн)\n• 1–2 ваши мисли или цитата\n\nАко нямате – ползвам примерни и после ги сменяме. До 48 ч. ви пращам линк.\n\n{подпис}',
+  'Студиа и салони':'Благодаря за разговора! 🙂\n\nЗапочвам безплатното демо за {име}. Пратете ми тук, ако имате:\n• 3–5 снимки на студиото/работата\n• услуги и цени (може снимка на ценоразписа)\n• лого\n\nДо 48 ч. ви пращам линк.\n\n{подпис}',
   'Къщи за гости':'Благодаря за разговора! 🙂\n\nЗапочвам безплатния примерен дизайн за {име}. Ще ми помогнете, ако изпратите тук:\n• 5–10 снимки (стаи, двор, гледка)\n• цени по сезони\n• с какво сте най-горди (механа, басейн, тишина…)\n\nДо 48 ч. ви пращам линк.\n\n{подпис}',
   'Заведения':'Благодаря за разговора! 🙂\n\nЗапочвам безплатния примерен дизайн за {име}. Изпратете ми тук:\n• менюто (и снимка става)\n• 3–5 снимки на храна/заведението\n• лого, ако имате\n\nДо 48 ч. ви пращам линк.\n\n{подпис}',
   'Майстори':'Благодаря за разговора! 🙂\n\nЗапочвам безплатния примерен дизайн. Изпратете ми тук:\n• какви услуги предлагате\n• в кои градове/квартали работите\n• 3–5 снимки от обекти\n\nДо 48 ч. ви пращам линк.\n\n{подпис}',
@@ -269,6 +374,8 @@ const MSG={
   'Друго':'Благодаря за разговора! Започвам безплатния примерен дизайн за {име}. Изпратете ми снимки и кратко описание на услугите – до 48 ч. ви пращам линк.\n\n{подпис}'
  },
  lukewarm:{
+  'Психолози':'Благодаря за времето!\n\nЕто как изглежда такъв сайт: {демо}\n\nСайт около 200 € еднократно, без месечна такса към нас; онлайн записването е по избор. Демото за вас е безплатно – ако решите, просто ми пишете.\n\n{подпис}',
+  'Студиа и салони':'Благодаря за времето!\n\nЕто пример: {демо}\n\nПакет „Про“ – 280 € еднократно: сайт + собствено онлайн записване + лого. Демото е безплатно – ако решите, пишете ми.\n\n{подпис}',
   'Къщи за гости':'Благодаря за времето!\n\nЕто как изглежда сайт с директни резервации: {демо}\n\nПакет „Про“ – 280 €: сайт + собствено онлайн записване + 1 година поддръжка. Примерният дизайн е безплатен – ако решите, просто ми пишете.\n\n{подпис}',
   'Заведения':'Благодаря за времето!\n\nЕто пример: {демо}\n\nПакет „Про+“ – 420 €: до 3 страници, меню, което сменяте от телефона, лого + визитки и 1 година поддръжка. Примерният дизайн е безплатен.\n\n{подпис}',
   'Майстори':'Благодаря за времето!\n\nЕто пример: {демо}\n\nСайт „Старт“ – 150 €, готов за 5 работни дни, с 1 месец безплатни промени. Примерният дизайн е безплатен – ако не ви хареса, не дължите нищо.\n\n{подпис}',
@@ -278,6 +385,25 @@ const MSG={
  no:{
   'Друго':'Благодаря за времето и успешен сезон! Ако някой ваш познат има нужда от сайт, ще се радвам на препоръка.\n\n{подпис}'
  }
+};
+// Тип сайт: A – без сайт, B – слаб сайт, C – добър сайт, U – има сайт, още непроверен
+const SITE={A:{lbl:'Без сайт',icon:'🆕'},B:{lbl:'Слаб сайт',icon:'🛠️'},C:{lbl:'Добър сайт',icon:'✅'},U:{lbl:'Сайт – непроверен',icon:'❔'}};
+function siteSt(c){
+  const on=String(c.online||'');
+  if(/^(Няма сайт|Само )/.test(on))return 'A';
+  if(/^Слаб сайт/.test(on))return 'B';
+  const s=String(c.site||'').trim();
+  if(!s||/facebook\.com|instagram\.com|fb\.me/i.test(s))return 'A';
+  const p=parseInt(c.psi,10);
+  if(/^http:\/\//i.test(s))return 'B';
+  if(!isNaN(p))return p<50?'B':'C';
+  return 'U';
+}
+const HOOK={
+  A:'Видях {име} – имате хубави отзиви, но нямате сайт, затова хората ви пишат само във Facebook или по телефона.',
+  B:'Видях сайта на {име} – на телефон се зарежда бавно и няма лесен начин клиентът сам да си запише час.',
+  C:'Сайтът ви е добър – липсва само онлайн записване, за да не губите време в чат и по телефона.',
+  U:'Видях сайта на {име}. Отговаря ли ви на въпросите на клиентите, или пак ви звънят за всичко?'
 };
 const SL={found:'Нов',later:'Звънни пак',sent:'Писано',replied:'Слаб интерес',interested:'Интерес',client:'Клиент ✓',no:'Отказ'};
 
@@ -293,6 +419,7 @@ function intlPhone(p){let d=String(p||'').replace(/\D/g,'');if(!d)return '';if(d
 function fill(t,c){
   const s=segOf(c);
   return String(t)
+    .replace(/{сайт_кука}/g,HOOK[siteSt(c)])
     .replace(/{име}/g,c.name||'').replace(/{аз}/g,me)
     .replace(/{ниша}/g,c.niche||'').replace(/{отзиви}/g,(c.reviews||'').replace('+',' и повече'))
     .replace(/{демо}/g,DEMO[s]||DEMO['Друго']).replace(/{подпис}/g,me+', ChilikovWeb');
@@ -307,7 +434,7 @@ async function copyText(t){
 }
 
 /* ===================== ДАННИ + СИНХРОНИЗАЦИЯ ===================== */
-let contacts=[],wdata=[];
+let contacts=[],wdata=[],serverV5=false;
 let isSyncing=false,pendingPush=false,dirty=new Set(),deletedIds=new Set();
 try{const d=JSON.parse(localStorage.getItem(LS_DIRTY)||'{}');(d.dirty||[]).forEach(x=>dirty.add(String(x)));(d.del||[]).forEach(x=>deletedIds.add(String(x)));}catch(e){}
 
@@ -329,7 +456,9 @@ function normContact(c){
     status:c.status||'found',date:String(c.date||''),fuDate:String(c.fuDate||''),note:String(c.note||''),link:String(c.link||''),
     fuTs:Number(c.fuTs)||0,updatedAt:Number(c.updatedAt)||0,
     segment:String(c.segment||''),owner:String(c.owner||''),email:String(c.email||''),site:String(c.site||''),
-    psi:String(c.psi||''),hook:String(c.hook||''),lastResult:String(c.lastResult||''),calls:Number(c.calls)||0};
+    psi:String(c.psi||''),hook:String(c.hook||''),lastResult:String(c.lastResult||''),calls:Number(c.calls)||0,
+    stage:String(c.stage||''),demo:String(c.demo||''),offer:String(c.offer||''),profile:String(c.profile||''),
+    amount:Number(c.amount)||0,wonTs:Number(c.wonTs)||0};
 }
 function normTracker(r){return {dm:Number(r.dm)||0,reply:Number(r.reply)||0,lead:Number(r.lead)||0,client:Number(r.client)||0,rev:Number(r.rev)||0};}
 
@@ -380,11 +509,13 @@ async function pullFromSheets(quiet){
     if(dirty.size||deletedIds.size)await pushToSheets();
     const data=await (await fetch(GS_URL+'?k='+TOKEN+'&t='+Date.now())).json();
     if(data.ok===false)throw new Error(data.error);
+    serverV5=Array.isArray(data.contacts)&&(!data.contacts.length||('stage' in data.contacts[0]));
     if(Array.isArray(data.contacts)&&(data.contacts.length||!contacts.length))applyServer(data.contacts);
     if(Array.isArray(data.tracker)&&data.tracker.length)wdata=data.tracker.map(normTracker);
     saveLocal();
-    setSync('ok','✓ '+new Date().toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'}));
+    setSync(serverV5?'ok':'err',(serverV5?'✓ ':'⚠ стар скрипт · ')+new Date().toLocaleTimeString('bg-BG',{hour:'2-digit',minute:'2-digit'}));
     renderAllPages();
+    seedDemos();
   }catch(e){setSync('err','✗ офлайн');return;}
   if(!quiet)await importLeads();
 }
@@ -418,7 +549,7 @@ const OUT={
   client:{lbl:'💰 Клиент',status:'client',fu:0,msg:null}
 };
 let cur=null,undoSnap=null;
-const SNAP_KEYS=['status','calls','lastResult','fuTs','fuDate','note','date','owner'];
+const SNAP_KEYS=['status','calls','lastResult','fuTs','fuDate','note','date','owner','stage','amount','wonTs'];
 function undoBtn(){return `<button class="b r-no" onclick="undoOutcome()">↩ Отмени</button>`;}
 function undoOutcome(){
   if(!undoSnap)return;const c=contacts.find(x=>x.id===undoSnap.id);
@@ -432,10 +563,10 @@ function outcome(id,key){
   undoSnap={id:c.id,v:Object.fromEntries(SNAP_KEYS.map(k=>[k,c[k]]))};
   if(key==='later'){openLater(c);return;}
   if(key==='client'){
-    const v=prompt('Сума на поръчката в € (за статистиката):','280');
+    const v=prompt('Сума на поръчката в € (за статистиката):',cur.c.offer||'280');
     if(v===null){undoSnap=null;return;}   // натиснат „Cancel“ – нищо не се променя
+    c.amount=Number(v)||0;c.wonTs=Date.now();if(c.stage)c.stage='Клиент';
     applyOutcome(c,key,0);
-    const amt=Number(v)||0;if(amt){const i=weekIdx(new Date());while(wdata.length<i+1)wdata.push(normTracker({}));wdata[i].rev+=amt;pushTracker();}
     toast('🎉 Браво!');return;
   }
   // вторият „Не вдигна“ подред → follow-up след 4 дни
@@ -448,6 +579,7 @@ function applyOutcome(c,key,fuHrs){
   const o=OUT[key];const now=Date.now();
   if(c.status==='found')c.date=todayStr();
   c.status=o.status;c.lastResult=key;c.calls=(c.calls||0)+1;
+  if(key==='interested'&&!c.stage)c.stage='Демо в процес';
   if(!c.owner)c.owner=me;
   if(fuHrs){c.fuTs=now+fuHrs*3600000;c.fuDate=new Date(c.fuTs).toLocaleDateString('bg-BG');}else{c.fuTs=0;c.fuDate='';}
   const d=new Date().toLocaleDateString('bg-BG',{day:'2-digit',month:'2-digit'});
@@ -505,7 +637,9 @@ function card(c,pfx){
   pfx=pfx||'';
   const s=segOf(c),S=SEG[s],now=inWindow(c),ph=intlPhone(c.phone);
   const isPartner=s==='Партньор';
-  const meta=[c.area,c.niche,c.rating?c.rating+'★':'',c.reviews?c.reviews+' отзива':'',c.online].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
+  const st=siteSt(c);
+  const siteTag=isPartner?'':`<span class="tag st-${st}">${SITE[st].icon} ${SITE[st].lbl}${c.psi&&st!=='A'?' · '+esc(c.psi):''}</span>`;
+  const meta=siteTag+[c.area,c.niche,c.rating?c.rating+'★':'',c.reviews?c.reviews+' отзива':'',c.online].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
   const prev=c.lastResult&&c.note?`<div class="small" style="margin-top:6px;">🕑 ${esc(c.note.split(' · ')[0])}</div>`:'';
   const scr=S.script.length?`<div class="script" id="sc-${pfx}${c.id}"><ol>${S.script.map(l=>`<li>${esc(fill(l,c))}</li>`).join('')}</ol>
     ${S.obj.map(([q,a])=>`<div class="obj"><b>${esc(q)}</b> → ${esc(a)}</div>`).join('')}</div>`:'';
@@ -527,6 +661,7 @@ function card(c,pfx){
       ${ph?`<a class="b call" href="tel:+${ph}">📞 Обади се</a>`:''}
       ${scr?`<button class="b" onclick="toggleScript('${pfx}${c.id}')">📄 Скрипт</button>`:''}
       ${claim}
+      ${c.site&&st!=='A'?`<a class="b sm" href="${esc(/^https?:/i.test(c.site)?c.site:'https://'+c.site)}" target="_blank">🌐 Сайт</a><a class="b sm" href="https://pagespeed.web.dev/analysis?url=${encodeURIComponent(/^https?:/i.test(c.site)?c.site:'https://'+c.site)}" target="_blank">⚡ Скорост</a>`:''}
     </div>
     ${scr}
     <div class="res"><div class="res-lbl">След разговора – как мина?</div>${res.map(k=>`<button class="b ${k==='no'?'r-no':''}" onclick="outcome(${c.id},'${k}')">${OUT[k].lbl}</button>`).join('')}</div>
@@ -557,10 +692,13 @@ function renderToday(){
     .sort((a,b)=>(!a.owner)-(!b.owner)||(segOf(a)==='Партньор')-(segOf(b)==='Партньор')||(inWindow(b)-inWindow(a))||b.id-a.id);
   const fu=contacts.filter(c=>c.fuTs>0&&c.fuTs<=eod.getTime()&&!['client','no','interested'].includes(c.status)&&mine(c)&&!isMail(c))
     .sort((a,b)=>a.fuTs-b.fuTs);
-  const ints=contacts.filter(c=>c.status==='interested'&&mine(c)).sort((a,b)=>a.fuTs-b.fuTs);
+  const ints=contacts.filter(c=>c.status==='interested'&&!c.stage&&mine(c)).sort((a,b)=>a.fuTs-b.fuTs);
+  const dfu=contacts.filter(c=>isDue(c)&&(!c.owner||c.owner===me)).sort((a,b)=>a.fuTs-b.fuTs);
+  $('c-dfu').textContent=dfu.length?'('+dfu.length+')':'';
+  $('list-dfu').innerHTML=dfu.length?dfu.map(demoCard).join(''):'<div class="empty">Няма демота за follow-up днес.</div>';
   const mails=me==='Иво'?contacts.filter(c=>isMail(c)&&c.status==='found').sort((a,b)=>mailSent(a)-mailSent(b)||b.id-a.id):[];
   const callsToday=contacts.filter(c=>c.calls>0&&c.date===todayStr()&&c.owner===me).length;
-  $('s-calls').textContent=callsToday+'/3';$('s-fu').textContent=fu.length;$('s-int').textContent=ints.length;$('s-mail').textContent=mails.length;
+  $('s-calls').textContent=callsToday+'/3';$('s-fu').textContent=fu.length;$('s-int').textContent=ints.length+dfu.length;$('s-mail').textContent=mails.length;
   $('c-call').textContent=toCall.length?'('+toCall.length+')':'';$('c-fu').textContent=fu.length?'('+fu.length+')':'';
   $('c-int').textContent=ints.length?'('+ints.length+')':'';$('c-mail').textContent=mails.length?'('+mails.length+')':'';
   $('list-call').innerHTML=toCall.length?toCall.map(c=>card(c)).join(''):'<div class="empty">Няма нови за обаждане. Новите идват всеки делничен ден около 07:00.</div>';
@@ -570,12 +708,128 @@ function renderToday(){
   $('list-mail').innerHTML=mails.length?mails.slice(0,15).map(mailCard).join(''):'<div class="empty">Няма нови имейл одити.</div>';
 }
 
+/* ===================== ДЕМОТА ===================== */
+const STAGES=['Планирано','Демо в процес','Демо готово','Демо пратено','Оферта пратена','Клиент','Отказ / замразен','Неясно'];
+const CLOSED=['Клиент','Отказ / замразен'];
+const GH='https://chilikov4506-byte.github.io/';
+const PORTFOLIO=[['Родопски кът','Къща за гости','kashtademo'],['Стела Масаж','Масажист','massagedemo'],['Студио Елеганс (светло)','Козметичен салон','studioelegancelight'],
+  ['Студио Елеганс (тъмно)','Козметичен салон','studioelegancedark'],['Brotherhood Barbershop','Барбершоп','barbershopbrotherhood'],['Д-р Петрова','Ветеринар','vetcare'],
+  ['Ветеринар v2','Ветеринар','vetcarev2'],['ВиК Про v2','ВиК услуги','vik_pro_landing_v2'],['МайсторПро','Домашен майстор','handymandemo'],['При Бай Тошо','Обедно меню','pribaikosta']];
+const demoUrl=d=>{d=String(d||'').trim();if(!d)return '';return /^https?:/i.test(d)?d:GH+d.replace(/^\/+|\/+$/g,'')+'/';};
+const eodTs=()=>{const e=new Date();e.setHours(23,59,59,999);return e.getTime();};
+const isDue=c=>c.stage&&!CLOSED.includes(c.stage)&&c.fuTs>0&&c.fuTs<=eodTs();
+function dateToTs(v){if(!v)return 0;const d=new Date(v+'T10:00:00');return isNaN(d)?0:d.getTime();}
+function tsToInput(ts){if(!ts)return '';const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function setFu(c,ts){c.fuTs=ts||0;c.fuDate=ts?new Date(ts).toLocaleDateString('bg-BG'):'';}
+function applyStage(c,v){
+  c.stage=v;
+  if(v==='Клиент'){c.status='client';if(!c.wonTs){c.wonTs=Date.now();if(!c.amount)c.amount=Number(c.offer)||0;}setFu(c,0);}
+  else if(v==='Отказ / замразен'){c.status='no';setFu(c,0);}
+  else{if(c.status!=='interested')c.status='interested';if(c.status==='client'){c.wonTs=0;}}
+}
+function setStage(id,v){const c=contacts.find(x=>x.id===id);if(!c)return;applyStage(c,v);touch(c);renderAllPages();pushToSheets();}
+function bumpFu(id,days){const c=contacts.find(x=>x.id===id);if(!c)return;const d=new Date();d.setHours(10,0,0,0);d.setDate(d.getDate()+days);setFu(c,d.getTime());touch(c);renderAllPages();pushToSheets();toast('Следващ контакт: '+c.fuDate);}
+async function copyDemo(id){const c=contacts.find(x=>x.id===id);if(!c)return;await copyText(demoUrl(c.demo));toast('Линкът е копиран');}
+function demoCard(c){
+  const due=isDue(c),url=demoUrl(c.demo),ph=intlPhone(c.phone);
+  const fu=c.fuTs?(due?`<span class="due-txt">⏰ ${c.fuTs<new Date().setHours(0,0,0,0)?'Закъснял: ':'Днес: '}${esc(c.fuDate)}</span>`:'⏰ '+esc(c.fuDate)):'⏰ без дата';
+  return `<div class="card ${due?'due':''}">
+    <div class="c-head"><div><div class="c-name">${esc(c.name)}</div>
+      <div class="c-sub">${esc(c.niche||c.area||'')}${c.offer?' · оферта '+esc(c.offer)+' €':''}${c.phone?' · '+esc(c.phone):''}</div></div>
+      <select onchange="setStage(${c.id},this.value)" style="width:auto;padding:5px 8px;font-size:12px;border-radius:20px;">${STAGES.map(st=>`<option ${c.stage===st?'selected':''}>${st}</option>`).join('')}</select></div>
+    <div class="time">${fu}</div>
+    ${c.note?`<div class="hook">${esc(c.note.slice(0,260))}</div>`:''}
+    <div class="row">
+      ${url?`<a class="b sm pri" href="${esc(url)}" target="_blank">👁 Демо</a><button class="b sm" onclick="copyDemo(${c.id})">📋 Линк</button>`:'<span class="tag warn">няма линк към демо</span>'}
+      ${c.profile&&/^https?:/i.test(c.profile)?`<a class="b sm" href="${esc(c.profile)}" target="_blank">👤 Профил</a>`:(c.profile?`<span class="tag">${esc(c.profile)}</span>`:'')}
+      ${ph?`<a class="b sm call" href="tel:+${ph}">📞</a><a class="b sm vb" href="viber://chat?number=%2B${ph}">Viber</a>`:''}
+    </div>
+    ${CLOSED.includes(c.stage)?'':`<div class="row"><span class="small" style="align-self:center;">Следващ контакт:</span>
+      <button class="b sm" onclick="bumpFu(${c.id},1)">утре</button><button class="b sm" onclick="bumpFu(${c.id},3)">+3 дни</button><button class="b sm" onclick="bumpFu(${c.id},7)">+1 седм.</button>
+      <button class="b sm" onclick="openDemo(${c.id})">✏️ Обнови</button></div>`}
+  </div>`;
+}
+let fStage='active';
+function renderDemos(){
+  const all=contacts.filter(c=>c.stage);
+  const open=all.filter(c=>!CLOSED.includes(c.stage));
+  const offers=open.filter(c=>c.stage==='Оферта пратена');
+  $('d-active').textContent=open.length;$('d-due').textContent=open.filter(isDue).length;
+  $('d-offers').textContent=offers.length;$('d-sum').textContent=offers.reduce((s,c)=>s+(Number(c.offer)||0),0)+' €';
+  $('f-stage').innerHTML=[['active','Активни'],['all','Всички'],...STAGES.map(x=>[x,x])].map(([k,v])=>{
+    const n=k==='active'?open.length:k==='all'?all.length:all.filter(c=>c.stage===k).length;
+    return `<button class="f ${fStage===k?'on':''}" onclick="fStage='${k}';renderDemos()">${esc(v)} <span style="opacity:.7">${n}</span></button>`;}).join('');
+  const list=(fStage==='active'?open:fStage==='all'?all:all.filter(c=>c.stage===fStage))
+    .sort((a,b)=>isDue(b)-isDue(a)||((a.fuTs||9e15)-(b.fuTs||9e15))||STAGES.indexOf(a.stage)-STAGES.indexOf(b.stage));
+  $('list-demos').innerHTML=list.length?list.map(demoCard).join(''):'<div class="empty">Няма демота в този етап.</div>';
+  $('portfolio').innerHTML=PORTFOLIO.map(([n,ni,sl])=>`<div><b>${esc(n)}</b><span class="small">${esc(ni)}</span>
+    <div class="row" style="margin-top:6px;"><a class="b sm" href="${GH+sl}/" target="_blank">👁</a><button class="b sm" onclick="copyText('${GH+sl}/').then(()=>toast('Копирано'))">📋 Линк</button></div></div>`).join('');
+}
+function openDemo(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;cur={c};
+  $('sheet').innerHTML=`<h3>✏️ ${esc(c.name)}</h3><p>Какво стана при последния контакт и кога е следващият.</p>
+    <div class="grid2">
+      <div><label>Етап</label><select id="o-stage">${STAGES.map(st=>`<option ${c.stage===st?'selected':''}>${st}</option>`).join('')}</select></div>
+      <div><label>Следващ контакт</label><input id="o-next" type="date" value="${tsToInput(c.fuTs)}"></div>
+      <div><label>Демо линк</label><input id="o-link" value="${esc(c.demo)}"></div>
+      <div><label>Оферта €</label><input id="o-offer" value="${esc(c.offer)}" inputmode="numeric"></div>
+      <div><label>Телефон</label><input id="o-phone" value="${esc(c.phone)}"></div>
+      <div><label>Профил</label><input id="o-prof" value="${esc(c.profile)}"></div>
+      <div><label>Ниша · град</label><input id="o-niche" value="${esc(c.niche)}"></div>
+      <div><label>Отговорник</label><select id="o-owner">${['',...PEOPLE].map(p=>`<option ${c.owner===p?'selected':''}>${p}</option>`).join('')}</select></div>
+    </div>
+    <label>Какво стана сега (влиза най-отгоре в бележката)</label><input id="o-log" placeholder="напр. Пратих демото, ще погледне довечера">
+    <label>Бележка</label><textarea id="o-note" style="min-height:90px;">${esc(c.note)}</textarea>
+    <div class="row"><button class="b pri" onclick="saveDemo(${c.id})">✓ Запази</button><button class="b" onclick="closeSheet()">Затвори</button></div>`;
+  showSheet();
+}
+function saveDemo(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  c.demo=$('o-link').value.trim();c.offer=$('o-offer').value.trim();c.phone=$('o-phone').value.trim();c.profile=$('o-prof').value.trim();
+  c.niche=$('o-niche').value.trim();c.owner=$('o-owner').value;
+  let note=$('o-note').value.trim();const log=$('o-log').value.trim();
+  if(log){const d=new Date().toLocaleDateString('bg-BG',{day:'2-digit',month:'2-digit'});note=(d+' '+me+': '+log+(note?' · '+note:'')).slice(0,600);}
+  c.note=note;applyStage(c,$('o-stage').value);
+  if(!CLOSED.includes(c.stage))setFu(c,dateToTs($('o-next').value));
+  touch(c);closeSheet();renderAllPages();pushToSheets();toast('Запазено');
+}
+function addDemo(){
+  const name=$('d-name').value.trim();if(!name){$('d-name').focus();return;}
+  const c=normContact({id:Date.now(),name,niche:$('d-niche').value.trim(),demo:$('d-link').value.trim(),offer:$('d-offer').value.trim(),
+    phone:$('d-phone').value.trim(),profile:$('d-prof').value.trim(),note:$('d-note').value.trim(),date:todayStr(),channel:'Директно',owner:me});
+  applyStage(c,$('d-stage').value);setFu(c,dateToTs($('d-next').value));
+  contacts.unshift(c);touch(c);['d-name','d-niche','d-link','d-offer','d-phone','d-prof','d-note','d-next'].forEach(i=>$(i).value='');
+  renderAllPages();pushToSheets();toast('Демото е добавено');
+}
+// Еднократно прехвърляне на таблицата „демота и follow-up“ в хъба (по веднъж на устройство, без дублиране)
+const DEMO_SEED=[{"k": "оазис", "name": "Сладкарницата Оазис 4", "stage": "Оферта пратена", "demo": "sladkarnicaTAoazis4", "profile": "FB", "niche": "Сладкарница · Пловдив", "offer": 280, "fu": "2026-12-15", "note": "Последен контакт: 30.11 · Казаха, че им е интересно. Оферта по компоненти: сайт 150 + заявки за торти 70 + лого 60. Предложена среща в Пловдив. Демото не се показва публично без съгласие.", "segment": ""}, {"k": "поли", "name": "Пилатес с Поли (Поли Боянова)", "stage": "Оферта пратена", "demo": "PilateswithPollydemo", "profile": "FB", "niche": "Пилатес · София", "offer": 420, "fu": "2026-12-15", "note": "Последен контакт: 10.12 · Про+ 420 € + добавки (Цялостен пакет 890 €). Иска собствена форма вместо OneCare и имейл списък. Дошла чрез колежка.", "segment": "Студиа и салони"}, {"k": "венева", "name": "Вяра Венева – „Осмели се – Дом за Душата“", "stage": "Демо готово", "demo": "vyaraveneva", "profile": "FB", "niche": "Психолог · Перник/Радомир", "offer": 200, "fu": "2026-12-16", "note": "Цел ~200 €, форма за записване като добавка. Прегледът на линка оправен на 13.12. Отбележи кога пращаш.", "segment": "Психолози"}, {"k": "царева", "name": "Психолог Милена Царева", "stage": "Демо готово", "demo": "milenacareva", "profile": "FB", "niche": "Психолог · Бургас", "offer": 200, "fu": "2026-12-14", "note": "Демото е направено на 11.12 (избор за кого търси помощ, богат touch UX). Цел ~200 € + форма.", "segment": "Психолози"}, {"k": "helena", "name": "Helena Flowers (Алиона)", "stage": "Оферта пратена", "demo": "", "profile": "IG", "niche": "Флорист · Асеновград", "offer": 240, "fu": "2026-12-15", "note": "Последен контакт: 28.10 · Оферта 150 + 60 (сама сменя букетите) + 30 лого. Статус след 28.10 неясен. Демото съдържа нейната оферта – не го пращай на други флористи.", "segment": ""}, {"k": "бай коста", "name": "При Бай Коста", "stage": "Неясно", "demo": "pribaikosta", "profile": "", "niche": "Обедно меню · Пловдивски околовръстен", "offer": 420, "fu": "2026-12-17", "note": "Срещнати на живо; Про+ с дневно меню от таблица. По думите ти не поръчаха. Повод за нов контакт: промо цените важат до 31.12.", "segment": ""}, {"k": "росенов", "name": "Росенови (Румен Росенов)", "stage": "Неясно", "demo": "", "profile": "FB", "niche": "Къща за гости · Лясково/Девин", "offer": "", "fu": "2026-12-16", "note": "Последен контакт: 17.11 · Демото е строено ноември. Провери дали е пратено по Viber + обаждане на следващия ден. Кука: стари цени в Почивка.бг.", "segment": ""}, {"k": "делева", "name": "Диляна Делева", "stage": "Демо в процес", "demo": "", "profile": "FB", "niche": "Фотограф · Пловдив", "offer": "", "fu": "2026-12-16", "note": "Последен контакт: 19.11 · Приятелка. Подготвени 15 въпроса (пакети, галерия, снимки по категории). Чака отговорите ѝ.", "segment": ""}, {"k": "giftfromroses", "name": "giftfromroses", "stage": "Неясно", "demo": "", "profile": "IG", "niche": "Флорист", "offer": "", "fu": "2026-12-15", "note": "Последен контакт: 10.12 · Подготвен DM с предложение за демо (10.12). Имат сайт vechenbuket.com – прегледай го преди да пишеш.", "segment": ""}, {"k": "elegance guest", "name": "Elegance Guest House", "stage": "Планирано", "demo": "", "profile": "", "niche": "Къща за гости · Доспат", "offer": "", "fu": "", "note": "Втора от трите родопски къщи (5,0 от 123 отзива). Демо още няма.", "segment": ""}, {"k": "роден край", "name": "„Роден край“", "stage": "Планирано", "demo": "", "profile": "", "niche": "Къща за гости · Сопот", "offer": "", "fu": "", "note": "Трета от трите къщи (4,8 от 176 отзива). Демо още няма.", "segment": ""}, {"k": "petsitter", "name": "Petsitter.varna (Теодора Александрова)", "stage": "Демо готово", "demo": "petsitter-varna", "profile": "", "niche": "Петситър · Приселци/Варна", "offer": "", "fu": "2026-12-17", "note": "Демо готово – провери дали е пратено и кога.", "segment": ""}];
+const SEED_KEY='cw_seed_demos_v1';
+function seedDemos(){
+  if(!serverV5){toast('Обнови Apps Script (v5), за да се пазят демотата');return;}
+  try{if(localStorage.getItem(SEED_KEY))return;}catch(e){return;}
+  const norm=x=>String(x||'').toLowerCase();let added=0,merged=0;const base=Date.now();
+  DEMO_SEED.forEach((d,i)=>{
+    const ex=contacts.find(c=>norm(c.name).includes(d.k));
+    if(ex){let ch=false;[['stage',d.stage],['demo',d.demo],['offer',String(d.offer||'')],['profile',d.profile]].forEach(([k,v])=>{if(!ex[k]&&v){ex[k]=v;ch=true;}});
+      if(!ex.fuTs&&d.fu){setFu(ex,dateToTs(d.fu));ch=true;}
+      if(ch){if(ex.status!=='client'&&ex.status!=='no')ex.status='interested';touch(ex);merged++;}return;}
+    const c=normContact({id:base+i,name:d.name,niche:d.niche,demo:d.demo,offer:String(d.offer||''),profile:d.profile,note:d.note,
+      segment:d.segment,date:todayStr(),channel:'Директно'});
+    applyStage(c,d.stage);if(!CLOSED.includes(c.stage))setFu(c,dateToTs(d.fu));
+    contacts.unshift(c);touch(c);added++;
+  });
+  try{localStorage.setItem(SEED_KEY,'1');}catch(e){}
+  if(added||merged){renderAllPages();pushToSheets();toast('Демота: +'+added+' нови, '+merged+' допълнени');}
+}
+
 /* ===================== ВСИЧКИ ===================== */
-let fStatus='all',fSeg='all';
+let fStatus='all',fSeg='all',fSite='all';
+const segKeys=()=>Object.keys(SEG).sort((a,b)=>(!!SEG[a].old)-(!!SEG[b].old));
 function renderFilters(){
   const st=[['all','Всички'],['found','Нови'],['later','Звънни пак'],['sent','Писано'],['replied','Слаб интерес'],['interested','Интерес'],['client','Клиенти'],['no','Отказ'],['mine','Мои']];
   $('f-status').innerHTML=st.map(([k,v])=>`<button class="f ${fStatus===k?'on':''}" onclick="fStatus='${k}';renderFilters();renderAll()">${v}</button>`).join('');
-  $('f-seg').innerHTML=['all',...Object.keys(SEG)].map(k=>`<button class="f ${fSeg===k?'on':''}" onclick="fSeg='${k}';renderFilters();renderAll()">${k==='all'?'Всички сегменти':SEG[k].icon+' '+k}</button>`).join('');
+  $('f-seg').innerHTML=['all',...segKeys()].map(k=>`<button class="f ${fSeg===k?'on':''}" onclick="fSeg='${k}';renderFilters();renderAll()" ${k!=='all'&&SEG[k].old?'style="opacity:.6"':''}>${k==='all'?'Всички сегменти':SEG[k].icon+' '+k}</button>`).join('');
+  $('f-site').innerHTML=['all','A','B','C','U'].map(k=>`<button class="f ${fSite===k?'on':''}" onclick="fSite='${k}';renderFilters();renderAll()">${k==='all'?'Всеки сайт':SITE[k].icon+' '+SITE[k].lbl}</button>`).join('');
 }
 function renderAll(){
   const q=($('search').value||'').toLowerCase();
@@ -584,12 +838,13 @@ function renderAll(){
     if(q&&!hay.includes(q))return false;
     if(fStatus==='mine'){if(c.owner!==me)return false;}else if(fStatus!=='all'&&c.status!==fStatus)return false;
     if(fSeg!=='all'&&segOf(c)!==fSeg)return false;
+    if(fSite!=='all'&&siteSt(c)!==fSite)return false;
     return true;
   });
   $('all-count').textContent=list.length+' от '+contacts.length;
   $('all-body').innerHTML=list.slice(0,300).map(c=>{const s=segOf(c);return `<tr>
     <td><b style="color:var(--white)">${c.link?`<a href="${esc(c.link)}" target="_blank">${esc(c.name)}</a>`:esc(c.name)}</b><div class="small">${esc(c.area)} ${c.phone?'· '+esc(c.phone):''}</div></td>
-    <td><span class="seg s-${SEG[s].cls}">${SEG[s].icon}</span></td>
+    <td><span class="seg s-${SEG[s].cls}">${SEG[s].icon}</span> <span class="small" title="${SITE[siteSt(c)].lbl}">${SITE[siteSt(c)].icon}</span></td>
     <td class="hide-m small">${esc(c.owner||'—')}</td>
     <td><select onchange="setStatus(${c.id},this.value)" style="padding:4px;font-size:12px;width:auto;">${Object.entries(SL).map(([k,v])=>`<option value="${k}" ${c.status===k?'selected':''}>${v}</option>`).join('')}</select>${c.fuDate?`<div class="small">⏰ ${esc(c.fuDate)}</div>`:''}</td>
     <td class="hide-m small" style="max-width:220px;">${esc((c.note||'').slice(0,90))}</td>
@@ -600,22 +855,24 @@ function openCard(id){
   const c=contacts.find(x=>x.id===id);if(!c)return;cur={c};
   $('sheet').innerHTML=card(c,'m')+`<label>Бележка</label><textarea id="e-note" style="min-height:80px;">${esc(c.note)}</textarea>
     <div class="grid2"><div><label>Телефон</label><input id="e-phone" value="${esc(c.phone)}"></div>
+    <div><label>Сайт</label><input id="e-site" value="${esc(c.site)}"></div>
+    <div><label>Скорост 0–100</label><input id="e-psi" value="${esc(c.psi)}" inputmode="numeric"></div>
     <div><label>Отговорник</label><select id="e-owner">${['',...PEOPLE].map(p=>`<option ${c.owner===p?'selected':''}>${p}</option>`).join('')}</select></div></div>
     <div class="row"><button class="b pri" onclick="saveCard(${c.id})">✓ Запази</button><button class="b r-no" onclick="delContact(${c.id})">🗑 Изтрий</button><button class="b" onclick="closeSheet()">Затвори</button></div>`;
   showSheet();
 }
-function saveCard(id){const c=contacts.find(x=>x.id===id);if(!c)return;c.note=$('e-note').value.trim();c.phone=$('e-phone').value.trim();c.owner=$('e-owner').value;touch(c);closeSheet();renderAllPages();pushToSheets();}
+function saveCard(id){const c=contacts.find(x=>x.id===id);if(!c)return;c.note=$('e-note').value.trim();c.phone=$('e-phone').value.trim();c.site=$('e-site').value.trim();c.psi=$('e-psi').value.trim();c.owner=$('e-owner').value;touch(c);closeSheet();renderAllPages();pushToSheets();}
 function delContact(id){if(!confirm('Да изтрия ли контакта?'))return;contacts=contacts.filter(c=>c.id!==id);dirty.delete(String(id));deletedIds.add(String(id));closeSheet();renderAllPages();pushToSheets();}
 function addManual(){
   const name=$('a-name').value.trim();if(!name){$('a-name').focus();return;}
   const c=normContact({id:Date.now(),name,phone:$('a-phone').value.trim(),segment:$('a-seg').value,owner:$('a-owner').value,
-    area:$('a-area').value.trim(),niche:$('a-niche').value.trim(),hook:$('a-hook').value.trim(),status:'found',date:todayStr(),channel:'Телефон'});
-  contacts.unshift(c);touch(c);['a-name','a-phone','a-area','a-niche','a-hook'].forEach(i=>$(i).value='');
+    area:$('a-area').value.trim(),niche:$('a-niche').value.trim(),hook:$('a-hook').value.trim(),site:$('a-site').value.trim(),psi:$('a-psi').value.trim(),status:'found',date:todayStr(),channel:'Телефон'});
+  contacts.unshift(c);touch(c);['a-name','a-phone','a-area','a-niche','a-hook','a-site','a-psi'].forEach(i=>$(i).value='');
   renderAllPages();pushToSheets();toast('Добавен');
 }
 function exportCSV(){
-  const H=['Бизнес','Сегмент','Отговорник','Телефон','Имейл','Град','Статус','Дата','Follow-up','Бележка','Линк'];
-  const rows=[H,...contacts.map(c=>[c.name,segOf(c),c.owner,c.phone,c.email,c.area,SL[c.status]||c.status,c.date,c.fuDate,c.note,c.link])];
+  const H=['Бизнес','Сегмент','Отговорник','Телефон','Имейл','Град','Статус','Етап на демо','Демо','Оферта €','Сума €','Дата','Follow-up','Бележка','Линк'];
+  const rows=[H,...contacts.map(c=>[c.name,segOf(c),c.owner,c.phone,c.email,c.area,SL[c.status]||c.status,c.stage,demoUrl(c.demo),c.offer,c.amount||'',c.date,c.fuDate,c.note,c.link])];
   const csv=rows.map(r=>r.map(v=>'"'+String(v||'').replace(/"/g,'""')+'"').join(',')).join('\n');
   const a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(csv);a.download='chilikovweb-kontakti.csv';a.click();
 }
@@ -623,7 +880,7 @@ function exportCSV(){
 /* ===================== СКРИПТОВЕ ===================== */
 function renderScripts(){
   const demo={name:'[Бизнес]',niche:'[ниша]',reviews:'[брой]',segment:''};
-  $('scripts-body').innerHTML=Object.keys(SEG).filter(s=>s!=='Друго'&&s!=='Имейл одит').map(s=>{
+  $('scripts-body').innerHTML=Object.keys(SEG).filter(s=>s!=='Друго'&&s!=='Имейл одит'&&!SEG[s].old).map(s=>{
     const S=SEG[s];const c={...demo,segment:s};
     const m=k=>MSG[k][s]||MSG[k]['Друго'];
     return `<details><summary>${S.icon} ${s} <span class="small">· ${esc(S.pkg)}</span></summary>
@@ -640,7 +897,16 @@ function renderScripts(){
 • „Интерес“ = демо до 24–48 ч. Това решава продажбата.
 • Не вдигна 2 пъти → само Viber, следващо обаждане след 4 дни.
 • Не повече от 3 опита към един бизнес.
-• Имейл одитите: прегледай черновата в Gmail → Изпрати → натисни „✓ Изпратих“.</div></details>`;
+• Имейл одитите: прегледай черновата в Gmail → Изпрати → натисни „✓ Изпратих“.</div></details>
+    <details><summary>🌐 Тип сайт – какво предлагаме</summary><div class="tpl">🆕 Без сайт → нов сайт + безплатно демо.
+🛠️ Слаб сайт → безплатен преглед на сайта (до 48 ч.), после оферта „Обновяване“ или нов сайт.
+✅ Добър сайт → само добавки: онлайн записване, отзиви, AI асистент.
+❔ Непроверен → натисни „⚡ Скорост“, впиши оценката в картата (⋯) и типът се сменя сам.
+
+Кука за начало на разговора според типа:
+🆕 ${esc(HOOK.A.replace('{име}','[Бизнес]'))}
+🛠️ ${esc(HOOK.B.replace('{име}','[Бизнес]'))}
+✅ ${esc(HOOK.C)}</div></details>`;
 }
 
 /* ===================== СТАТИСТИКА ===================== */
@@ -657,9 +923,18 @@ function renderStats(){
   contacts.forEach(c=>{if(c.status==='found')return;const d=parseBgDate(c.date);if(!d)return;const i=weekIdx(d);
     while(W.length<i+1)W.push(normTracker({}));const w=W[i];w.dm++;if(answered(c))w.reply++;if(isInt(c))w.lead++;if(c.status==='client')w.client++;});
   W.forEach((w,i)=>{if(wdata[i])wdata[i]={...w,rev:wdata[i].rev};});
+  const autoRev=W.map(()=>0);
+  contacts.forEach(c=>{if(c.status!=='client'||!c.wonTs||!c.amount)return;const i=weekIdx(new Date(c.wonTs));while(autoRev.length<i+1)autoRev.push(0);autoRev[i]+=Number(c.amount)||0;});
+  while(W.length<autoRev.length)W.push(normTracker({}));
   $('t-weeks').innerHTML=W.map((w,i)=>{const s=new Date(TRACK_START);s.setDate(s.getDate()+i*7);const e=new Date(s);e.setDate(e.getDate()+6);
     return `<tr><td class="small">${fmtD(s)}–${fmtD(e)}</td><td>${w.dm}</td><td>${w.reply}</td><td>${w.lead}</td><td>${w.client}</td>
-    <td><input type="number" min="0" value="${(wdata[i]||{}).rev||0}" style="width:80px;padding:4px;" onchange="wdata[${i}].rev=Math.max(0,+this.value);pushTracker()"></td></tr>`;}).reverse().join('');
+    <td><b style="color:var(--white)">${(autoRev[i]||0)+((wdata[i]||{}).rev||0)}</b></td>
+    <td class="hide-m"><input type="number" min="0" value="${(wdata[i]||{}).rev||0}" style="width:76px;padding:4px;" onchange="while(wdata.length<${i}+1)wdata.push(normTracker({}));wdata[${i}].rev=Math.max(0,+this.value);pushTracker();renderStats()"></td></tr>`;}).reverse().join('');
+  const all=contacts.filter(c=>c.stage);
+  $('t-stages').innerHTML=STAGES.map(st=>{const l=all.filter(c=>c.stage===st);if(!l.length)return '';
+    return `<tr><td>${esc(st)}</td><td>${l.length}</td><td>${l.reduce((s,c)=>s+(Number(c.offer)||0),0)} €</td></tr>`;}).join('')||'<tr><td colspan="3" class="empty">Още няма демота</td></tr>';
+  const tot=contacts.filter(c=>c.status==='client').reduce((s,c)=>s+(Number(c.amount)||0),0)+wdata.reduce((s,w)=>s+(w.rev||0),0);
+  $('t-total').textContent=tot+' €';
   const done=contacts.filter(c=>c.status!=='found');
   $('t-segs').innerHTML=Object.keys(SEG).map(s=>{const l=done.filter(c=>segOf(c)===s);if(!l.length)return '';
     const a=l.filter(answered).length,i=l.filter(isInt).length,k=l.filter(c=>c.status==='client').length;
@@ -669,23 +944,31 @@ function renderStats(){
 }
 
 /* ===================== ОБЩИ ===================== */
+function toggleTheme(){
+  const t=document.documentElement.dataset.theme==='dark'?'light':'dark';
+  document.documentElement.dataset.theme=t;try{localStorage.setItem('cw_theme',t);}catch(e){}paintTheme();
+}
+function paintTheme(){const d=document.documentElement.dataset.theme==='dark';$('theme-btn').textContent=d?'☀️':'🌙';
+  document.querySelector('meta[name="theme-color"]').content=d?'#0b1220':'#f6f8ff';}
 function renderMe(){
   $('me-switch').innerHTML=PEOPLE.map(p=>`<button class="${p===me?'on':''}" onclick="setMe('${p}')">${p}</button>`).join('');
   $('a-owner').innerHTML=PEOPLE.map(p=>`<option ${p===me?'selected':''}>${p}</option>`).join('');
 }
 function setMe(p){me=p;try{localStorage.setItem(LS_ME,p);}catch(e){}renderMe();renderAllPages();}
-function renderAllPages(){renderToday();renderAll();renderStats();}
+function renderAllPages(){renderToday();renderDemos();renderAll();renderStats();}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');$('p-'+b.dataset.p).classList.add('on');window.scrollTo(0,0);
 });
-$('a-seg').innerHTML=Object.keys(SEG).map(s=>`<option>${s}</option>`).join('');
+$('a-seg').innerHTML=Object.keys(SEG).filter(s=>!SEG[s].old).map(s=>`<option>${s}</option>`).join('');
 
+$('d-stage').innerHTML=STAGES.map(s=>`<option ${s==='Демо в процес'?'selected':''}>${s}</option>`).join('');
+paintTheme();
 loadLocal();renderMe();renderFilters();renderScripts();renderAllPages();
 pullFromSheets(false);
 setInterval(()=>{const a=document.activeElement;if(!document.hidden&&!$('sheet').classList.contains('on')&&!(a&&['INPUT','TEXTAREA','SELECT'].includes(a.tagName)))pullFromSheets(true);},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('sheet').classList.contains('on'))pullFromSheets(false);});
-setInterval(()=>{if(!$('sheet').classList.contains('on'))renderToday();},300000); // обновява „сега е добро време“
+setInterval(()=>{if(!$('sheet').classList.contains('on')){renderToday();renderDemos();renderStats();}},300000); // обновява „сега е добро време“
 </script>
 </body>
 </html>
