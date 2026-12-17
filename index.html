@@ -11,6 +11,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="CW Hub">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -405,6 +406,41 @@ const HOOK={
   C:'Сайтът ви е добър – липсва само онлайн записване, за да не губите време в чат и по телефона.',
   U:'Видях сайта на {име}. Отговаря ли ви на въпросите на клиентите, или пак ви звънят за всичко?'
 };
+// Първо съобщение от ЛИЧНИЯ профил (FB/IG) – според типа сайт
+const FBMSG={
+  A:'Здравейте! Попаднах на {име} и много ми хареса това, което правите 🙂\n\nВидях, че нямате собствен сайт и хората ви пишат само тук или по телефона. Аз съм {аз} от ChilikovWeb – правим сайтове{за_ниша} с онлайн записване, които се управляват лесно.\n\nМога да ви направя безплатно демо как би изглеждал вашият, без никакъв ангажимент. Интересно ли ви е?',
+  B:'Здравейте! Попаднах на {име} и разгледах сайта ви от телефона 🙂\n\nЗабелязах, че се зарежда доста бавно и е трудно човек сам да си запише час – така част от клиентите се отказват. Аз съм {аз} от ChilikovWeb – правим модерни сайтове{за_ниша}.\n\nМога безплатно да ви покажа как би изглеждал обновен вариант, без ангажимент. Да ви го направя ли?',
+  C:'Здравейте! Попаднах на {име} – сайтът ви е много хубав 🙂\n\nЕдинственото, което ми липсваше като клиент, е да си запиша час сам или да получа бърз отговор, без да звъня. Аз съм {аз} от ChilikovWeb – добавяме онлайн записване и AI асистент към съществуващи сайтове.\n\nМога безплатно да ви покажа как би изглеждало при вас. Интересно ли ви е?',
+  U:'Здравейте! Попаднах на {име} и много ми хареса това, което правите 🙂 Аз съм {аз} от ChilikovWeb – правим сайтове и онлайн записване{за_ниша}. Мога да ви направя безплатно демо, без ангажимент. Интересно ли ви е?'
+};
+const NICHE_FOR={'Психолози':' за психолози и терапевти','Студиа и салони':' за студиа и салони'};
+function fbText(c){const t=FBMSG[siteSt(c)]||FBMSG.U;return fill(t,c).replace(/{за_ниша}/g,NICHE_FOR[segOf(c)]||'');}
+function fbHref(c){const u=String(c.profile||'').trim();return /^https?:\/\//i.test(u)?u:'';}
+function openFbMsg(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;cur={c};
+  const u=fbHref(c),ig=/instagram\.com/i.test(u);
+  $('sheet').innerHTML=`<h3>💬 Първо съобщение · ${esc(c.name)}</h3>
+    <p>Пиши от ЛИЧНИЯ си профил. Тип сайт: ${SITE[siteSt(c)].icon} ${SITE[siteSt(c)].lbl}. Редактирай при нужда.</p>
+    <textarea id="m-text">${esc(fbText(c))}</textarea>
+    <div class="row">
+      ${u?`<button class="b pri" onclick="copyText($('m-text').value).then(()=>{window.open('${esc(u)}','_blank');toast('Копирано – постави в съобщение')})">📋 Копирай + отвори ${ig?'Instagram':'Facebook'}</button>`:''}
+      <button class="b" onclick="copyText($('m-text').value).then(()=>toast('Копирано'))">📋 Само копирай</button>
+      <button class="b" onclick="fbSent(${c.id})">✓ Писах</button>
+      <button class="b" onclick="closeSheet()">Затвори</button>
+    </div>
+    <p style="margin-top:8px;">Отвори страницата → „Съобщение“ (или менюто ⋯ → Изпрати съобщение) → Постави. Макс. ~10 нови на ден от профил.</p>`;
+  showSheet();
+}
+function fbSent(id){
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  undoSnap={id:c.id,v:Object.fromEntries(SNAP_KEYS.map(k=>[k,c[k]]))};
+  if(c.status==='found')c.date=todayStr();
+  c.status='sent';c.lastResult='fb';c.owner=c.owner||me;c.calls=(c.calls||0)+1;
+  c.fuTs=Date.now()+72*3600000;c.fuDate=new Date(c.fuTs).toLocaleDateString('bg-BG');
+  const d=new Date().toLocaleDateString('bg-BG',{day:'2-digit',month:'2-digit'});
+  c.note=(d+' '+me+': писах във FB'+(c.note?' · '+c.note:'')).slice(0,400);
+  touch(c);closeSheet();renderAllPages();pushToSheets();toast('Записано · follow-up след 3 дни');
+}
 const SL={found:'Нов',later:'Звънни пак',sent:'Писано',replied:'Слаб интерес',interested:'Интерес',client:'Клиент ✓',no:'Отказ'};
 
 /* ===================== ПОМОЩНИ ===================== */
@@ -531,7 +567,7 @@ async function importLeads(){
       if((l.link&&links.has(l.link))||names.has(norm(l.name)))return;
       const c=normContact({id:base+i,name:l.name,niche:l.niche,channel:l.channel||'Телефон',phone:l.phone,area:l.area,
         online:l.online,rating:l.rating,reviews:l.reviews,status:'found',link:l.link,note:l.note,date:l.date||todayStr(),
-        segment:l.segment,owner:l.owner,email:l.email,site:l.site,psi:l.psi,hook:l.hook});
+        segment:l.segment,owner:l.owner,email:l.email,site:l.site,psi:l.psi,hook:l.hook,profile:l.profile||''});
       contacts.unshift(c);touch(c);links.add(l.link);names.add(norm(l.name));added++;
     });
     if(added){renderAllPages();await pushToSheets();toast('+'+added+' нови лийда');}
@@ -658,6 +694,7 @@ function card(c,pfx){
     ${c.hook?`<div class="hook">🎯 ${esc(c.hook)}</div>`:''}
     ${prev}
     <div class="row">
+      ${fbHref(c)?`<button class="b pri" onclick="openFbMsg(${c.id})">💬 Пиши във ${/instagram/i.test(c.profile)?'IG':'FB'}</button><a class="b sm" href="${esc(fbHref(c))}" target="_blank">👤 Профил</a>`:''}
       ${ph?`<a class="b call" href="tel:+${ph}">📞 Обади се</a>`:''}
       ${scr?`<button class="b" onclick="toggleScript('${pfx}${c.id}')">📄 Скрипт</button>`:''}
       ${claim}
@@ -688,7 +725,7 @@ function renderToday(){
   // мои = разпределени на мен + нови от кампанията без отговорник (старите барбери/салони са само във „Всички“)
   const mine=c=>c.owner===me||(!c.owner&&!!c.segment);
   const isMail=c=>c.channel==='Имейл'||c.segment==='Имейл одит';
-  const toCall=contacts.filter(c=>c.status==='found'&&!isMail(c)&&mine(c))
+  const toCall=contacts.filter(c=>c.status==='found'&&!isMail(c)&&mine(c)&&!SEG[segOf(c)].old)
     .sort((a,b)=>(!a.owner)-(!b.owner)||(segOf(a)==='Партньор')-(segOf(b)==='Партньор')||(inWindow(b)-inWindow(a))||b.id-a.id);
   const fu=contacts.filter(c=>c.fuTs>0&&c.fuTs<=eod.getTime()&&!['client','no','interested'].includes(c.status)&&mine(c)&&!isMail(c))
     .sort((a,b)=>a.fuTs-b.fuTs);
@@ -898,6 +935,7 @@ function renderScripts(){
 • Не вдигна 2 пъти → само Viber, следващо обаждане след 4 дни.
 • Не повече от 3 опита към един бизнес.
 • Имейл одитите: прегледай черновата в Gmail → Изпрати → натисни „✓ Изпратих“.</div></details>
+    <details><summary>💬 Първо съобщение във FB/IG (по тип)</summary><div class="tpl">🆕 A – без сайт:\n${esc(FBMSG.A)}\n\n🛠️ B – слаб сайт:\n${esc(FBMSG.B)}\n\n✅ C – добър сайт:\n${esc(FBMSG.C)}</div></details>
     <details><summary>🌐 Тип сайт – какво предлагаме</summary><div class="tpl">🆕 Без сайт → нов сайт + безплатно демо.
 🛠️ Слаб сайт → безплатен преглед на сайта (до 48 ч.), после оферта „Обновяване“ или нов сайт.
 ✅ Добър сайт → само добавки: онлайн записване, отзиви, AI асистент.
