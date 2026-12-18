@@ -165,12 +165,12 @@ html[data-theme=dark] .toast{background:#f8fafc;color:#0b1220;}
 <!-- ДНЕС -->
 <div class="page on" id="p-today">
   <div class="sum">
-    <div><b id="s-calls">0</b><span>Обаждания днес</span></div>
+    <div><b id="s-calls">0</b><span>Контакти днес</span></div>
     <div><b id="s-fu">0</b><span>Follow-up</span></div>
     <div><b id="s-int">0</b><span>Демо / follow-up</span></div>
     <div><b id="s-mail">0</b><span>Имейли</span></div>
   </div>
-  <h2>🔥 За обаждане <span class="cnt" id="c-call"></span></h2>
+  <h2>🔥 За контакт <span class="cnt" id="c-call"></span></h2>
   <div id="list-call"></div>
   <h2>⏰ Follow-up днес <span class="cnt" id="c-fu"></span></h2>
   <div id="list-fu"></div>
@@ -666,6 +666,13 @@ function mailDone(id,st){const c=contacts.find(x=>x.id===id);if(!c)return;
   c.status=st;c.lastResult=st==='sent'?'mail':'mail-reply';c.owner=c.owner||me;
   if(st==='sent'){c.fuTs=Date.now()+96*3600000;c.fuDate=new Date(c.fuTs).toLocaleDateString('bg-BG');}else{c.fuTs=0;c.fuDate='';}
   touch(c);renderAllPages();pushToSheets();}
+function quickNote(pfx,id){
+  const el=$('qn-'+pfx+id);const t=(el&&el.value||'').trim();if(!t){el&&el.focus();return;}
+  const c=contacts.find(x=>x.id===id);if(!c)return;
+  const d=new Date().toLocaleDateString('bg-BG',{day:'2-digit',month:'2-digit'});
+  c.note=(d+' '+me+': '+t+(c.note?' · '+c.note:'')).slice(0,600);if(!c.owner)c.owner=me;
+  touch(c);renderAllPages();pushToSheets();toast('Бележката е записана');
+}
 function toggleScript(id){$('sc-'+id).classList.toggle('on');}
 
 /* ===================== ДНЕС ===================== */
@@ -676,7 +683,7 @@ function card(c,pfx){
   const st=siteSt(c);
   const siteTag=isPartner?'':`<span class="tag st-${st}">${SITE[st].icon} ${SITE[st].lbl}${c.psi&&st!=='A'?' · '+esc(c.psi):''}</span>`;
   const meta=siteTag+[c.area,c.niche,c.rating?c.rating+'★':'',c.reviews?c.reviews+' отзива':'',c.online].filter(Boolean).map(x=>`<span class="tag">${esc(x)}</span>`).join('');
-  const prev=c.lastResult&&c.note?`<div class="small" style="margin-top:6px;">🕑 ${esc(c.note.split(' · ')[0])}</div>`:'';
+  const prev=c.note&&/^\d\d\.\d\d /.test(c.note)?`<div class="small" style="margin-top:6px;">🕑 ${esc(c.note.split(' · ')[0])}</div>`:'';
   const scr=S.script.length?`<div class="script" id="sc-${pfx}${c.id}"><ol>${S.script.map(l=>`<li>${esc(fill(l,c))}</li>`).join('')}</ol>
     ${S.obj.map(([q,a])=>`<div class="obj"><b>${esc(q)}</b> → ${esc(a)}</div>`).join('')}</div>`:'';
   const res=isPartner
@@ -701,7 +708,8 @@ function card(c,pfx){
       ${c.site&&st!=='A'?`<a class="b sm" href="${esc(/^https?:/i.test(c.site)?c.site:'https://'+c.site)}" target="_blank">🌐 Сайт</a><a class="b sm" href="https://pagespeed.web.dev/analysis?url=${encodeURIComponent(/^https?:/i.test(c.site)?c.site:'https://'+c.site)}" target="_blank">⚡ Скорост</a>`:''}
     </div>
     ${scr}
-    <div class="res"><div class="res-lbl">След разговора – как мина?</div>${res.map(k=>`<button class="b ${k==='no'?'r-no':''}" onclick="outcome(${c.id},'${k}')">${OUT[k].lbl}</button>`).join('')}</div>
+    <div class="res"><div class="res-lbl">След контакта – как мина?</div>${res.map(k=>`<button class="b ${k==='no'?'r-no':''}" onclick="outcome(${c.id},'${k}')">${OUT[k].lbl}</button>`).join('')}</div>
+    <div class="row" style="gap:6px;"><input id="qn-${pfx}${c.id}" placeholder="Бележка – напр. ще погледне довечера, пиши в понеделник…" style="flex:1;min-width:180px;" onkeydown="if(event.key==='Enter')quickNote('${pfx}',${c.id})"><button class="b" onclick="quickNote('${pfx}',${c.id})">💾 Запиши</button></div>
   </div>`;
 }
 const mailSent=c=>/^Изпратен/.test(c.hook||'');
@@ -738,7 +746,7 @@ function renderToday(){
   $('s-calls').textContent=callsToday+'/3';$('s-fu').textContent=fu.length;$('s-int').textContent=ints.length+dfu.length;$('s-mail').textContent=mails.length;
   $('c-call').textContent=toCall.length?'('+toCall.length+')':'';$('c-fu').textContent=fu.length?'('+fu.length+')':'';
   $('c-int').textContent=ints.length?'('+ints.length+')':'';$('c-mail').textContent=mails.length?'('+mails.length+')':'';
-  $('list-call').innerHTML=toCall.length?toCall.map(c=>card(c)).join(''):'<div class="empty">Няма нови за обаждане. Новите идват всеки делничен ден около 07:00.</div>';
+  $('list-call').innerHTML=toCall.length?toCall.map(c=>card(c)).join(''):'<div class="empty">Няма нови за контакт. Новите идват всеки делничен ден около 07:00.</div>';
   $('list-fu').innerHTML=fu.length?fu.map(c=>card(c)).join(''):'<div class="empty">Няма follow-up за днес.</div>';
   $('list-int').innerHTML=ints.length?ints.map(c=>card(c)).join(''):'<div class="empty">Още няма – първото „Да“ идва 🙂</div>';
   $('h-mail').style.display=$('list-mail').style.display=me==='Иво'?'':'none';
